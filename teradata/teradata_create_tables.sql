@@ -7,14 +7,15 @@ last_name   VARCHAR(50),
 email       VARCHAR(100), 
 city        VARCHAR(50), 
 signup_date DATE FORMAT 'YYYY-MM-DD' 
-1 / 11
 ) PRIMARY INDEX (customer_id); 
+
 CREATE MULTISET TABLE products ( 
 product_id   INTEGER NOT NULL, 
 product_name VARCHAR(100), 
 category     VARCHAR(50), 
 unit_price   DECIMAL(10,2) 
 ) UNIQUE PRIMARY INDEX (product_id); 
+
 CREATE MULTISET TABLE orders ( 
 order_id     INTEGER NOT NULL, 
 customer_id  INTEGER, 
@@ -50,7 +51,6 @@ WHERE calendar_date BETWEEN DATE '2020-01-01' AND DATE '2020-02-19') t;
 INSERT INTO orders 
 SELECT (a.n - 1) * 10 + b.k, 
 (((a.n - 1) * 10 + b.k) MOD 3650) + 1, 
-2 / 11
 a.d, 
 CASE (a.n + b.k) MOD 3 WHEN 0 THEN 'SHIPPED' WHEN 1 THEN 'PENDING' ELSE 
 'CANCELLED' END, 
