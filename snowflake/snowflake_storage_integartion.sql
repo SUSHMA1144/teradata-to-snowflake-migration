@@ -3,5 +3,5 @@ TYPE = EXTERNAL_STAGE
 STORAGE_PROVIDER = 'S3' 
 ENABLED = TRUE 
 STORAGE_AWS_ROLE_ARN = 
-'arn:aws:iam::271825827836:role/snowflake_s3_role' 
-STORAGE_ALLOWED_LOCATIONS = ('s3://data-transferr'); 
+'<ARN-number>' 
+STORAGE_ALLOWED_LOCATIONS = ('s3://<my-bucket>'); 
