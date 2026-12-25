@@ -1,0 +1,35 @@
+USE ROLE SYSADMIN; 
+
+CREATE WAREHOUSE IF NOT EXISTS migration_wh 
+WAREHOUSE_SIZE = 'XSMALL' AUTO_SUSPEND = 60 AUTO_RESUME = TRUE 
+INITIALLY_SUSPENDED = TRUE; 
+USE WAREHOUSE migration_wh;
+
+CREATE DATABASE IF NOT EXISTS retail_sf; 
+CREATE SCHEMA IF NOT EXISTS retail_sf.core; 
+USE SCHEMA retail_sf.core; 
+
+CREATE OR REPLACE TABLE customers ( 
+customer_id INTEGER, first_name VARCHAR(50), last_name VARCHAR(50), 
+email VARCHAR(100), city VARCHAR(50), signup_date DATE);
+
+CREATE OR REPLACE TABLE products ( 
+product_id INTEGER, product_name VARCHAR(100), category VARCHAR(50), 
+unit_price NUMBER(10,2));
+
+CREATE OR REPLACE TABLE orders ( 
+order_id INTEGER, customer_id INTEGER, order_date DATE, status VARCHAR(20), 
+total_amount NUMBER(12,2)); 
+
+CREATE OR REPLACE FILE FORMAT csv_ff 
+TYPE = CSV FIELD_DELIMITER = ',' SKIP_HEADER = 0 
+FIELD_OPTIONALLY_ENCLOSED_BY = '"' NULL_IF = (''); 
+
+USE ROLE ACCOUNTADMIN; 
+GRANT USAGE ON INTEGRATION s3_int TO ROLE SYSADMIN; 
+USE ROLE SYSADMIN; 
+
+CREATE OR REPLACE STAGE retail_stage 
+URL = 's3://data-transferr/' 
+STORAGE_INTEGRATION = s3_int 
+FILE_FORMAT = csv_ff; 

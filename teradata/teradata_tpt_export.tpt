@@ -1,0 +1,129 @@
+DEFINE JOB export_customer_job
+DESCRIPTION 'Export customers to a CSV file'
+(
+  DEFINE SCHEMA customer_schema
+  (
+    customer_id  VARCHAR(11),
+    first_name   VARCHAR(50),
+    last_name    VARCHAR(50),
+    email        VARCHAR(100),
+    city         VARCHAR(50),
+    singup_date  VARCHAR(10)
+  );
+
+  DEFINE OPERATOR o_export
+  TYPE EXPORT
+  SCHEMA customer_schema
+  ATTRIBUTES
+  (
+    VARCHAR TdpId        = 'tdat',
+    VARCHAR UserName     = 'tpt_user',
+    VARCHAR UserPassword = 'xxxxxx',
+    VARCHAR SelectStmt   = 'SELECT CAST(customer_id AS VARCHAR(11)),
+                                   first_name,
+                                   last_name,
+                                   email,
+                                   city,
+                                   CAST(CAST(singup_date AS DATE FORMAT ''YYYY-MM-DD'') AS VARCHAR(10))
+                            FROM ss250263.customers;'
+  );
+
+  DEFINE OPERATOR o_file
+  TYPE DATACONNECTOR CONSUMER
+  SCHEMA customer_schema
+  ATTRIBUTES
+  (
+    VARCHAR FileName      = '/root/customers.csv',
+    VARCHAR Format        = 'Delimited',
+    VARCHAR TextDelimiter = ',',
+    VARCHAR OpenMode      = 'Write'
+  );
+
+  APPLY TO OPERATOR (o_file)
+  SELECT * FROM OPERATOR (o_export);
+);
+
+DEFINE JOB export_products
+DESCRIPTION 'Export products to CSV'
+(
+  DEFINE SCHEMA products_schema
+  (
+    product_id    VARCHAR(20),
+    product_name  VARCHAR(50),
+    prod_category VARCHAR(100),
+    unit_price    VARCHAR(20)
+  );
+
+  DEFINE OPERATOR o_export
+  TYPE EXPORT
+  SCHEMA products_schema
+  ATTRIBUTES
+  (
+    VARCHAR TdpId        = 'tdat',
+    VARCHAR UserName     = 'tpt_user',
+    VARCHAR UserPassword = 'xxxx',
+    VARCHAR SelectStmt   = 'SELECT CAST(product_id AS VARCHAR(20)),
+                                   porduct_name,
+                                   category,
+                                   CAST(unit_price AS VARCHAR(20))
+                            FROM ss250263.products;'
+  );
+
+  DEFINE OPERATOR o_file
+  TYPE DATACONNECTOR CONSUMER
+  SCHEMA products_schema
+  ATTRIBUTES
+  (
+    VARCHAR FileName      = '/root/products.csv',
+    VARCHAR Format        = 'Delimited',
+    VARCHAR TextDelimiter = ',',
+    VARCHAR OpenMode      = 'Write'
+  );
+
+  APPLY TO OPERATOR (o_file)
+  SELECT * FROM OPERATOR (o_export);
+);
+
+DEFINE JOB export_orders
+DESCRIPTION 'Export orders to CSV'
+(
+  DEFINE SCHEMA orders_schema
+  (
+    order_id     VARCHAR(20),
+    customer_id  VARCHAR(20),
+    order_date   VARCHAR(10),
+    order_status VARCHAR(20),
+    total_amount VARCHAR(30)
+  );
+
+  DEFINE OPERATOR o_export
+  TYPE EXPORT
+  SCHEMA orders_schema
+  ATTRIBUTES
+  (
+    VARCHAR TdpId        = 'tdat',
+    VARCHAR UserName     = 'tpt_user',
+    VARCHAR UserPassword = 'xxxx',
+    VARCHAR SelectStmt   = 'SELECT CAST(order_id AS VARCHAR(20)),
+                                   CAST(customer_id AS VARCHAR(20)),
+                                   CAST(CAST(order_date AS DATE FORMAT ''YYYY-MM-DD'') AS VARCHAR(10)),
+                                   status,
+                                   CAST(total_amount AS VARCHAR(30))
+                            FROM ss250263.orders;'
+  );
+
+  DEFINE OPERATOR o_file
+  TYPE DATACONNECTOR CONSUMER
+  SCHEMA orders_schema
+  ATTRIBUTES
+  (
+    VARCHAR FileName      = '/root/orders.csv',
+    VARCHAR Format        = 'Delimited',
+    VARCHAR TextDelimiter = ',',
+    VARCHAR OpenMode      = 'Write'
+  );
+
+  APPLY TO OPERATOR (o_file)
+  SELECT * FROM OPERATOR (o_export);
+);
+
