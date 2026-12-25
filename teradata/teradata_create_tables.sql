@@ -24,7 +24,7 @@ status       VARCHAR(20),
 total_amount DECIMAL(12,2) 
 ) PRIMARY INDEX (order_id);
 
-Generate data (about 3,650 customers, 50 products, 36,500 orders) using sys_calendar as 
+-- Generate data (about 3,650 customers, 50 products, 36,500 orders) using sys_calendar as 
 a row generator:
 
 INSERT INTO customers 
