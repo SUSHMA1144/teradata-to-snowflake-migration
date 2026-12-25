@@ -30,6 +30,6 @@ GRANT USAGE ON INTEGRATION s3_int TO ROLE SYSADMIN;
 USE ROLE SYSADMIN; 
 
 CREATE OR REPLACE STAGE retail_stage 
-URL = 's3://data-transferr/' 
+URL = 's3://<my-bucket>' 
 STORAGE_INTEGRATION = s3_int 
 FILE_FORMAT = csv_ff; 
