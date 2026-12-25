@@ -1,13 +1,17 @@
 {
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Effect": "Allow",
-            "Principal": {
-                "AWS": "arn:aws:iam::945058680376:user/s33n2000-s"
-            },
-            "Action": "sts:AssumeRole",
-            "Condition": {}
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "<snowflake_iam_user_arn>"
+      },
+      "Action": "sts:AssumeRole",
+      "Condition": {
+        "StringEquals": {
+          "sts:ExternalId": "<snowflake_external_id>"
         }
-    ]
+      }
+    }
+  ]
 }
