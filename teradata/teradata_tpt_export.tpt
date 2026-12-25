@@ -25,7 +25,7 @@ DESCRIPTION 'Export customers to a CSV file'
                                    email,
                                    city,
                                    CAST(CAST(singup_date AS DATE FORMAT ''YYYY-MM-DD'') AS VARCHAR(10))
-                            FROM ss250263.customers;'
+                            FROM db.customers;'
   );
 
   DEFINE OPERATOR o_file
@@ -66,7 +66,7 @@ DESCRIPTION 'Export products to CSV'
                                    porduct_name,
                                    category,
                                    CAST(unit_price AS VARCHAR(20))
-                            FROM ss250263.products;'
+                            FROM db.products;'
   );
 
   DEFINE OPERATOR o_file
@@ -109,7 +109,7 @@ DESCRIPTION 'Export orders to CSV'
                                    CAST(CAST(order_date AS DATE FORMAT ''YYYY-MM-DD'') AS VARCHAR(10)),
                                    status,
                                    CAST(total_amount AS VARCHAR(30))
-                            FROM ss250263.orders;'
+                            FROM db.orders;'
   );
 
   DEFINE OPERATOR o_file
