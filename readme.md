@@ -33,6 +33,10 @@ Teradata -> TPT export (CSV) -> AWS S3 -> Snowflake
 
 Order dates (2015-01-01 to 2024-12-31), status-wise counts and
 totals, and sample rows also matched.
+## Access control and cost
+- Role-based access with analyst and engineer roles
+- Email masking policy for analyst access
+- Resource monitor on the migration warehouse
 
 ## Challenge and fix
 I had not worked much with TPT, so writing the export script was
