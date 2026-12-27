@@ -33,10 +33,26 @@ Teradata -> TPT export (CSV) -> AWS S3 -> Snowflake
 
 Order dates (2015-01-01 to 2024-12-31), status-wise counts and
 totals, and sample rows also matched.
+
 ## Access control and cost
 - Role-based access with analyst and engineer roles
 - Email masking policy for analyst access
 - Resource monitor on the migration warehouse
+
+## Repository structure
+| Folder       | Contents                                  |
+|--------------|-------------------------------------------|
+| teradata/    | Table creation, test data and TPT scripts |
+| aws/         | IAM and trust policies (placeholders)     |
+| snowflake/   | Setup, load, validation and access scripts |
+| sample_data/ | Sample CSV rows                           |
+
+## Run order (Snowflake)
+1. storage_integration.sql
+2. tables_stage.sql
+3. copy_into.sql
+4. validation.sql
+5. rbac_masking_monitor.sql
 
 ## Challenge and fix
 I had not worked much with TPT, so writing the export script was
